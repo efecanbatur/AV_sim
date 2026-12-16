@@ -1,0 +1,8 @@
+carla==0.9.15
+numpy
+scipy
+opencv-python
+pyyaml
+networkx 
+shapely 
+matplotlib  

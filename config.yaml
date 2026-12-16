@@ -1,0 +1,337 @@
+sim:
+  host: localhost
+  port: 2000
+  tm_port: 8000
+  town: ""
+  dt: 0.05
+  seed: 42
+  carla_root: ~/carla
+  sensor_timeout: 5.0
+  follow_spectator: true
+
+vehicle:
+  blueprint: vehicle.audi.etron
+  color: ""
+  spawn_index: -1
+
+traffic:
+  vehicles: 20
+  walkers: 12
+  four_wheels_only: true
+  speed_difference_pct: 20
+
+scenario:
+  enabled: true
+  scout: true
+  scout_candidates: 120
+  route_length: 900
+  parked_car_ahead: 0
+  slow_car: {ahead: 70, kmh: 18}
+  slow_left_car: {ahead: 78, kmh: 22}
+  speeder:
+    enabled: true
+    delay: 14.0
+    kmh: 65
+    behind: 90
+  red_light_runner: {enabled: true, kmh: 45, spawn_dist: 90}
+  crosswalk_pedestrians: 2
+  jaywalker: {enabled: true, ttc: 2.6, ahead: 230}
+
+stochastic:
+  enabled: false
+  vehicles: [18, 46]
+  walkers: [6, 26]
+  traffic_speed_diff: [5, 30]
+  traffic_speeders: 0.10
+  traffic_speeder_over: [20, 50]
+  traffic_slowpokes: 0.08
+  traffic_slow_under: [45, 70]
+  traffic_red_runners: 0.05
+  weather: true
+  scout_top_k: 6
+  route_temperature: 1.5
+  first_incident_after: 8.0
+  incident_interval: [18.0, 40.0]
+  max_active: 2
+  window_length: 520
+  stuck_after: 50.0
+  mix: {slow_car: 3, speeder: 2, jaywalker: 3, zebra: 3, runner: 2, parked: 1}
+  ahead: [95, 150]
+  slow_kmh: [12, 30]
+  slow_pair_prob: 0.3
+  speeder_kmh: [60, 95]
+  speeder_behind: [90, 140]
+  speeder_same_lane_prob: 0.3
+  jaywalker_ttc: [1.8, 3.8]
+  jaywalker_speed: [2.4, 4.0]
+  ped_speed: [1.0, 1.8]
+  ped_wait_prob: 0.25
+  runner_kmh: [35, 60]
+  runner_spawn_dist: [70, 110]
+
+sensors:
+  camera: {width: 800, height: 450, fov: 90, x: 1.5, y: 0.0, z: 1.6, pitch: -5.0}
+  lidar:
+    channels: 32
+    range: 50
+    points_per_second: 320000
+    upper_fov: 10
+    lower_fov: -25
+    dropoff_general_rate: 0.1
+    noise_stddev: 0.02
+    x: 0.0
+    y: 0.0
+    z: 2.4
+  imu: {noise_accel_std: 0.05, noise_gyro_std: 0.005, noise_gyro_bias_z: 0.0, x: 0.0, y: 0.0, z: 0.5}
+  gnss: {noise_std_m: 0.8, x: 0.0, y: 0.0, z: 1.5}
+  wheel_speed: {noise_std: 0.05, scale: 1.0}
+
+localization:
+  use_ground_truth: false
+  gnss_rate_hz: 5
+  gnss_outages: []
+  use_compass: true
+  compass_noise_std: 0.02
+  gyro_sign: 1
+  gnss_std: 1.0
+  compass_std: 0.03
+  wheel_speed_std: 0.1
+  q_pos: 0.1
+  q_gyro: 0.01
+  q_accel: 0.5
+  q_gyro_bias: 0.0005
+  gnss_reject_reset: 15
+
+perception:
+  device: auto
+  max_track_range: 50
+  lidar:
+    max_range: 40
+    ego_half_length: 2.6
+    ego_half_width: 1.2
+    ground_candidate_z: 0.6
+    ransac_iters: 256
+    ransac_max_points: 6000
+    ground_threshold: 0.15
+    max_ground_slope_deg: 15
+    min_height: 0.3
+    max_height: 3.0
+    cell: 0.3
+    dilate: true
+    dilate_mid: 20
+    dilate_far: 60
+    min_points: 6
+    max_extent: 12.0
+    min_object_height: 0.3
+  detector:
+    enabled: true
+    model: fasterrcnn_mobilenet_v3_large_fpn
+    min_size: 450
+    score_threshold: 0.5
+    fp16: false
+    every_n_frames: 2
+  tracker:
+    gate: 3.0
+    min_hits: 3
+    max_misses: 5
+    mature_hits: 8
+    max_misses_mature: 20
+    q_accel: 3.0
+    q_accel_vru: 6.0
+    r_pos: 0.4
+    init_vel_std: 5.0
+    size_smoothing: 0.3
+
+route:
+  sampling: 2.0
+  min_distance: 150
+  min_length: 250
+  replan_before_end: 25
+  path_ds: 0.5
+  smooth_m: 3.0
+
+planning:
+  obstacles:
+    behind: 45
+    ahead: 80
+    max_lateral: 9
+    moving_speed: 1.5
+    vru_moving_speed: 0.4
+    vehicle_min_half_length: 2.2
+    vru_min_half_length: 0.4
+  behavior:
+    lookahead: 60
+    horizon_time: 10.0
+    horizon_max: 25.0
+    d_min: 4.0
+    follow_time: 1.6
+    impeded_margin: 1.0
+    overtake_gain: 1.5
+    memory_time: 3.0
+    memory_min_range: 20
+    confirm_time: 0.8
+    min_change_speed: 3.0
+    overtake_min_ratio: 0.85
+    return_slack: 0.5
+    min_dwell: 4.0
+    merge_time: 1.75
+    lane_change_time: 3.5
+    gap_min: 4.0
+    alongside_margin: 3.0
+    t_front: 0.8
+    t_rear: 1.0
+    comfort_decel: 2.5
+    lane_overlap: 0.4
+    min_track_hits: 5
+    arrive_tol: 0.5
+    min_lane_run: 40
+    pass_clear: 8.0
+    pass_min_distance: 60
+    junction_lookahead: 250
+    junction_clearance: 25
+    parked_clear: 15
+    return_before_junction: 90
+    follower_range: 35
+    follower_closing: 4.0
+  conflicts:
+    horizon: 5.0
+    dt: 0.1
+    min_ego_speed: 2.5
+    max_range: 60
+    min_object_speed: 0.25
+    ped_speed_cap: 3.5
+    ped_margin: 0.35
+    ped_margin_growth: 0.15
+    veh_margin: 0.3
+    veh_margin_growth: 0.05
+    buffer_lon: 1.0
+    buffer_lat: 0.3
+    parallel_deg: 25
+    min_hits_vehicle: 8
+    max_vel_std_vehicle: 1.0
+    fast_speed: 8.0
+    min_hits_fast: 3
+    max_vel_std_fast: 3.5
+  crosswalk:
+    range: 70
+    occupy_margin: 1.2
+    moving_speed: 0.45
+    moving_speed_hard: 1.0
+    motion_window: 1.2
+    clear_margin: 1.5
+    kerb_extra: 1.0
+    patience: 5.0
+    hold_time: 1.0
+  lattice:
+    nudge_offsets: [-0.8, -0.4, 0.0, 0.4, 0.8]
+    ds: 0.5
+    lateral_time: 2.5
+    a_lat_max: 1.6
+    min_lateral_dist: 10
+    max_lateral_dist: 45
+    min_horizon: 30
+    horizon_time: 4.0
+    min_plan_speed: 3.0
+    replan_threshold: 1.0
+    check_time: 5.0
+    check_dt: 0.2
+    follow_closing: 2.0
+    min_remaining_lateral: 4.0
+    hard_buffer: 0.15
+    margin_lon: 1.0
+    margin_lat: 0.5
+    w_offset: 2.0
+    w_switch: 0.5
+    w_switch_const: 3.0
+    w_curvature: 20.0
+    w_clearance: 10.0
+    w_overshoot: 40.0
+    overshoot_tol: 0.25
+  speed:
+    max_speed: 15.0
+    limit_factor: 1.0
+    default_limit: 8.3
+    limit_soft_decel: 2.5
+    max_accel: 1.8
+    comfort_decel: 2.0
+    max_decel: 6.0
+    yellow_decel: 3.5
+    max_lat_accel: 2.0
+    time_gap: 1.6
+    min_gap: 4.0
+    static_extra_gap: 6.0
+    lead_lateral_margin: 0.4
+    stop_line_margin: 1.0
+    junction_look: 80
+    junction_caution_speed: 6.5
+    junction_caution_dist: 6.0
+    crosswalk_caution_speed: 8.0
+    crosswalk_wait_speed: 3.5
+    crosswalk_caution_dist: 8.0
+    occluder_speed: 4.5
+    occluder_lateral: 2.5
+    occluder_dist: 10.0
+    occluder_after: 2.0
+    occluder_min_hits: 8
+    occluder_min_half_length: 1.5
+    occluder_memory: 2.0
+    crosswalk_stop_margin: 2.0
+
+safety:
+  aeb:
+    enabled: true
+    brake_decel: 6.5
+    reaction_time: 0.25
+    safety: 1.15
+    corridor_margin: 0.1
+    min_points: 3
+    min_height: 0.4
+    max_height: 2.4
+    min_speed: 0.8
+    conflict_ttc: 2.0
+    decel_trigger: 4.5
+    hold_time: 0.6
+
+control:
+  lateral:
+    type: stanley
+    stanley: {k: 1.5, k_soft: 1.0, ff_gain: 0.7, max_steer_rate: 2.0}
+    pure_pursuit: {k_lookahead: 0.8, min_lookahead: 4.0, max_lookahead: 15.0, max_steer_rate: 2.0}
+  longitudinal:
+    kp: 0.8
+    ki: 0.2
+    i_limit: 3.0
+    k_drag_ff: 0.02
+    max_throttle_accel: 3.0
+    max_brake_decel: 7.0
+    max_throttle: 0.8
+    coast_decel: 0.3
+    hold_brake: 0.6
+    max_ref_lead: 2.0
+
+supervisor:
+  enabled: true
+  progress_dist: 5.0
+  diagnose_after: 12.0
+  patience:
+    light: 75.0
+    crosswalk: 20.0
+    yield: 20.0
+    follow: 15.0
+    aeb: 15.0
+    other: 20.0
+  recover_extra: 20.0
+  relax_speed: 3.0
+  relax_conflict_t: 1.5
+  relax_hold: 15.0
+
+viz:
+  enabled: true
+  manual_triggers: false
+  bev_size: 450
+  bev_forward: 40
+  bev_back: 10
+
+logging:
+  enabled: true
+  dir: runs
